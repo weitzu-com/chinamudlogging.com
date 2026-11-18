@@ -1,5 +1,5 @@
 <?php
-/** Reviewed public presentation; original post and metadata remain the source record. */
+/** Reviewed public presentation; the original post and metadata stay unchanged. */
 defined('ABSPATH') || exit;
 function cml_detail_data(): array {
     static $data;
@@ -23,14 +23,22 @@ function cml_detail_record(int $id): ?array {
     return $lang===$r['language'] ? $r : null;
 }
 function cml_detail_citations(array $ids,string $language): string {
-    $labels=['en'=>'Source','zh'=>'来源','es'=>'Fuente','ru'=>'Источник','ar'=>'المصدر','fr'=>'Source','de'=>'Quelle'];
+    $labels=['en'=>'Reference','zh'=>'参考','es'=>'Referencia','ru'=>'Справка','ar'=>'مرجع','fr'=>'Référence','de'=>'Referenz'];
     $links=[];$sources=cml_detail_data()['sources']??[];
     foreach(array_unique($ids) as $id){
-        if(!isset($sources[$id]))continue;
+        if(!isset($sources[$id]) || !cml_detail_public_url($sources[$id]))continue;
         $s=$sources[$id];
         $links[]='<a href="'.esc_url($s['url']).'">'.esc_html($s['title'].($s['locator']?' · '.$s['locator']:'')).'</a>';
     }
     return $links ? '<small class="cml-detail-citations">'.esc_html($labels[$language]??$labels['en']).': '.implode(' · ',$links).'</small>' : '';
+}
+// Buyers see own-brand documents and manufacturer manuals only, never third-party supplier listings.
+function cml_detail_public_url(array|string $source): bool {
+    $url=is_array($source) ? (string)($source['url']??'') : $source;
+    $host=strtolower((string)wp_parse_url($url,PHP_URL_HOST));
+    if ($host==='' || preg_match('/(^|\.)epec\.com$/',$host)) return false;
+    if (is_string($source)) return $host===strtolower((string)wp_parse_url(home_url(),PHP_URL_HOST)) || preg_match('/(^|\.)chinamudlogging\.com$/',$host)===1;
+    return ($source['kind']??'')!=='supplier-catalogue' || preg_match('/(^|\.)cnps\.com$/',$host)===1;
 }
 add_action('wp_enqueue_scripts',function () {
     if (is_singular('cml_product')) wp_enqueue_style('cml-product-details',get_theme_file_uri('assets/product-details.css'),['cml-site'],filemtime(get_theme_file_path('assets/product-details.css')));
@@ -56,7 +64,9 @@ add_filter('render_block_core/post-content',function (string $html): string {
     $out.='</tbody></table><h3 id="cml-sensor-compatibility">'.esc_html($c['selection']).'</h3><ul>';
     foreach ($r['checks'] as $check) $out.='<li>'.esc_html($check).'</li>';
     $out.='</ul>';
-    if ($r['links']) {
+    $links=array_values(array_filter($r['links'],'cml_detail_public_url'));
+    if ($links) {
+        $r['links']=$links;
         $out.='<h3>'.esc_html($c['documents']).'</h3><ul>';
         foreach ($r['links'] as $i=>$url) $out.='<li><a href="'.esc_url($url).'">'.esc_html((stripos($url,'.pdf')!==false?$c['manual']:$c['catalogue']).(count($r['links'])>1?' '.($i+1):'')).'</a></li>';
         $out.='</ul>';

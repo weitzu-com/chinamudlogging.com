@@ -11,6 +11,7 @@ define('CML_CORE_DIR', __DIR__);
 require_once __DIR__ . '/includes/catalogue.php';
 require_once __DIR__ . '/includes/inquiries.php';
 require_once __DIR__ . '/includes/render.php';
+require_once __DIR__ . '/includes/public-copy.php';
 require_once __DIR__ . '/includes/import.php';
 require_once __DIR__ . '/includes/mail.php';
 require_once __DIR__ . '/includes/funnel.php';
