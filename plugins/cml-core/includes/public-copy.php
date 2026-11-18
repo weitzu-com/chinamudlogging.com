@@ -150,6 +150,9 @@ function cml_public_is_placeholder(string $value): bool {
 }
 function cml_public_is_thin(int $id): bool {
     if (get_post_type($id) !== 'cml_product') return false;
+    // Pages that already earn search impressions stay indexed (slugs maintained from Search Console data).
+    $keep = get_option('cml_keep_index_slugs', []);
+    if (is_array($keep) && in_array(get_post_field('post_name', $id), $keep, true)) return false;
     // Reviewed theme records replace the post content with their own table.
     $record = function_exists('cml_detail_record') ? cml_detail_record($id) : null;
     if ($record) {
@@ -169,7 +172,7 @@ function cml_public_is_thin(int $id): bool {
 }
 function cml_public_thin_version(): string {
     $json = function_exists('get_theme_file_path') ? get_theme_file_path('assets/product-details.json') : '';
-    return CML_PUBLIC_COPY_REVISION . '-' . ($json && is_file($json) ? filemtime($json) : 0);
+    return CML_PUBLIC_COPY_REVISION . '-' . ($json && is_file($json) ? filemtime($json) : 0) . '-' . md5(wp_json_encode(get_option('cml_keep_index_slugs', [])));
 }
 /** Published thin product IDs, cached so sitemap requests do not parse every product. */
 function cml_public_thin_ids(): array {
