@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
 const CML_PUBLIC_COPY_REVISION = '2026-11-18';
 
 function cml_public_banned_pattern(): string {
-    return '/(?<![a-z])epec(?![a-z])|胜油测录|胜利油田|not\s+(?:been\s+)?independently\s+verified|source[\s-]+catalog(?:ue)?s?\b|source[\s-]+records?\b|source\s+quotations?\b|conflicting\s+explosion[\s-]+protection\s+markings?|supplier\s+catalog(?:ue)?|supplier\s+listings?|catalog(?:ue)?\s+category\s+note|source\s+language|\bthe\s+source\s+(?:includes|describes|identifies|names|lists|mentions|contains|table|specifies|combines|measures)\b|original\s+catalog(?:ue)?\s+reference|_cml_source_url|_cml_content_review_provenance|供应商目录|来源资料|documentación\s+de\s+origen|исходн\w*\s+(?:материал|документ|запис)\w*|documents\s+sources|Quellunterlagen|الواردة\s+في\s+المصادر/iu';
+    return '/(?<![a-z])epec(?![a-z])|胜油测录|胜利油田|not\s+(?:been\s+)?independently\s+verified|source[\s-]+catalog(?:ue)?s?\b|source[\s-]+records?\b|source\s+quotations?\b|conflicting\s+explosion[\s-]+protection\s+markings?|supplier\s+catalog(?:ue)?|supplier\s+listings?|catalog(?:ue)?\s+category\s+note|source\s+language|\bthe\s+source\s+(?:includes|describes|identifies|names|lists|mentions|contains|table|specifies|combines|measures)\b|original\s+catalog(?:ue)?\s+reference|_cml_source_url|_cml_content_review_provenance|供应商目录|来源资料|documentación\s+de\s+origen|исходн\w*\s+(?:материал|документ|запис)\w*|documents\s+sources|Quellunterlagen|الواردة\s+في\s+المصادر|\bthat\s+listing\b|catalog(?:ue)?\s+record|not\s+invented\s+here/iu';
 }
 function cml_public_is_banned(string $text): bool {
     return preg_match(cml_public_banned_pattern(), $text) === 1;
@@ -104,7 +104,10 @@ function cml_public_filter_html(string $html): string {
         });
         return $m[1] . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . $m[4];
     }, $html) ?? $original;
+    // Rows that only describe the supplier listing (labels as imported).
+    $html = preg_replace('#<tr\b[^>]*>\s*<t[hd]\b[^>]*>\s*(?:Source\s+URL|Source\s+ID|Material\s+code|Category\s+note|Catalog(?:ue)?\s+specification|Catalog(?:ue)?\s+record)\s*</t[hd]>.*?</tr>#isu', '', $html) ?? $original;
     // Tidy containers emptied above.
+    $html = preg_replace('#(<h2\b[^>]*>[^<]*</h2>)\s*(?=<h2\b)#iu', '', $html) ?? $original;
     $html = preg_replace('#<tr\b[^>]*>(?:(?!</tr>).)*?data-cml-drop-row(?:(?!</tr>).)*?</tr>#isu', '', $html) ?? $original;
     $html = preg_replace('#<li\b[^>]*>\s*</li>#iu', '', $html) ?? $original;
     $html = preg_replace('#<(ul|ol)\b[^>]*>\s*</\1>#iu', '', $html) ?? $original;
