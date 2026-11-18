@@ -12,16 +12,25 @@ function cml_hubspot_copy(): array {
         'de' => ['Geräteanfrage auf Englisch', 'Dieses englische Formular speichert Ihre Kontaktdaten und Anforderungen in HubSpot CRM, damit unser Team antworten kann. Laden Sie das Formular, um eine Verbindung zu HubSpot herzustellen.', 'Anfrageformular laden', 'Formular auf separater Seite öffnen', 'Lokales Formular auf Deutsch verwenden', 'Formular wird geladen…', 'Ausgewähltes Produkt:'],
     ];
     $unavailable = [
-        'en' => 'The form could not finish loading. Open it on a separate page or use the local website form below.',
-        'zh' => '表单暂未加载完成。请在独立页面打开，或使用下方本站表单。',
-        'es' => 'El formulario no terminó de cargar. Ábralo en otra página o use el formulario local de abajo.',
-        'fr' => 'Le formulaire ne se charge pas. Ouvrez-le sur une autre page ou utilisez le formulaire local ci-dessous.',
-        'ru' => 'Форма не загрузилась. Откройте её на отдельной странице или используйте форму сайта ниже.',
-        'ar' => 'تعذر تحميل النموذج. افتحه في صفحة مستقلة أو استخدم نموذج الموقع أدناه.',
-        'de' => 'Das Formular konnte nicht geladen werden. Öffnen Sie es separat oder nutzen Sie das lokale Formular unten.',
+        'en' => 'The form could not finish loading. Open it on a separate page or use the website form above.',
+        'zh' => '表单暂未加载完成。请在独立页面打开，或使用上方本站表单。',
+        'es' => 'El formulario no terminó de cargar. Ábralo en otra página o use el formulario del sitio de arriba.',
+        'fr' => 'Le formulaire ne se charge pas. Ouvrez-le sur une autre page ou utilisez le formulaire du site ci-dessus.',
+        'ru' => 'Форма не загрузилась. Откройте её на отдельной странице или используйте форму сайта выше.',
+        'ar' => 'تعذر تحميل النموذج. افتحه في صفحة مستقلة أو استخدم نموذج الموقع أعلاه.',
+        'de' => 'Das Formular konnte nicht geladen werden. Öffnen Sie es separat oder nutzen Sie das Website-Formular oben.',
+    ];
+    $alternative = [
+        'en' => 'Prefer HubSpot? Use the English HubSpot form',
+        'zh' => '偏好 HubSpot？使用英文 HubSpot 表单',
+        'es' => '¿Prefiere HubSpot? Use el formulario de HubSpot en inglés',
+        'fr' => 'Vous préférez HubSpot ? Utilisez le formulaire HubSpot en anglais',
+        'ru' => 'Предпочитаете HubSpot? Используйте английскую форму HubSpot',
+        'ar' => 'هل تفضّل HubSpot؟ استخدم نموذج HubSpot الإنجليزي',
+        'de' => 'Lieber HubSpot? Englisches HubSpot-Formular verwenden',
     ];
     return array_combine(['title', 'notice', 'load', 'link', 'fallback', 'loading', 'product'], $copy[cml_language()] ?? $copy['en'])
-        + ['unavailable' => $unavailable[cml_language()] ?? $unavailable['en']];
+        + ['unavailable' => $unavailable[cml_language()] ?? $unavailable['en'], 'alternative' => $alternative[cml_language()] ?? $alternative['en']];
 }
 
 function cml_hubspot_form(): string {

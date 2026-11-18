@@ -53,7 +53,12 @@
     "measurement_toggle": "Toggle anonymous measurement",
     "measurement_disabled": "Anonymous measurement is disabled in this browser.",
     "measurement_enabled": "Measurement respects your browser privacy signals. Reload after changing this preference.",
-    "full_catalogue": "Full English product catalogue"
+    "full_catalogue": "Full English product catalogue",
+    "quick_title": "Ask about this product",
+    "quick_intro": "Send your quantity and requirements directly from this page. Fields marked * are required.",
+    "quick_product": "Product:",
+    "quick_message": "Quantity and requirements",
+    "whatsapp": "Chat on WhatsApp"
   },
   "zh": {
     "tagline": "录井设备 · 传感器 · 系统配套",
@@ -109,7 +114,12 @@
     "measurement_toggle": "切换匿名统计偏好",
     "measurement_disabled": "此浏览器已关闭匿名统计。",
     "measurement_enabled": "统计遵循浏览器隐私信号。更改偏好后请刷新页面。",
-    "full_catalogue": "查看完整英文产品目录"
+    "full_catalogue": "查看完整英文产品目录",
+    "quick_title": "咨询此产品",
+    "quick_intro": "可直接在本页提交数量和需求。* 为必填项。",
+    "quick_product": "产品：",
+    "quick_message": "数量及需求",
+    "whatsapp": "通过 WhatsApp 咨询"
   },
   "es": {
     "tagline": "Equipos · Sensores · Integración de sistemas",
@@ -165,7 +175,12 @@
     "measurement_toggle": "Cambiar medición anónima",
     "measurement_disabled": "La medición anónima está desactivada en este navegador.",
     "measurement_enabled": "Se respetan las señales de privacidad del navegador. Recargue tras cambiar la preferencia.",
-    "full_catalogue": "Ver el catálogo completo en inglés"
+    "full_catalogue": "Ver el catálogo completo en inglés",
+    "quick_title": "Consulte por este producto",
+    "quick_intro": "Envíe la cantidad y sus requisitos directamente desde esta página. Los campos con * son obligatorios.",
+    "quick_product": "Producto:",
+    "quick_message": "Cantidad y requisitos",
+    "whatsapp": "Escribir por WhatsApp"
   },
   "ru": {
     "tagline": "Оборудование · Датчики · Интеграция систем",
@@ -221,7 +236,12 @@
     "measurement_toggle": "Изменить анонимную статистику",
     "measurement_disabled": "Анонимная статистика отключена в этом браузере.",
     "measurement_enabled": "Учитываются сигналы конфиденциальности браузера. После изменения обновите страницу.",
-    "full_catalogue": "Полный каталог на английском"
+    "full_catalogue": "Полный каталог на английском",
+    "quick_title": "Запрос по этому товару",
+    "quick_intro": "Укажите количество и требования прямо на этой странице. Поля * обязательны.",
+    "quick_product": "Товар:",
+    "quick_message": "Количество и требования",
+    "whatsapp": "Написать в WhatsApp"
   },
   "ar": {
     "tagline": "معدات · مستشعرات · تكامل الأنظمة",
@@ -277,7 +297,12 @@
     "measurement_toggle": "تغيير تفضيل القياس المجهول",
     "measurement_disabled": "تم تعطيل القياس المجهول في هذا المتصفح.",
     "measurement_enabled": "نحترم إشارات خصوصية المتصفح. أعد تحميل الصفحة بعد تغيير التفضيل.",
-    "full_catalogue": "عرض الكتالوج الكامل باللغة الإنجليزية"
+    "full_catalogue": "عرض الكتالوج الكامل باللغة الإنجليزية",
+    "quick_title": "استفسر عن هذا المنتج",
+    "quick_intro": "أرسل الكمية والمتطلبات مباشرة من هذه الصفحة. الحقول المميزة بـ * إلزامية.",
+    "quick_product": "المنتج:",
+    "quick_message": "الكمية والمتطلبات",
+    "whatsapp": "تواصل عبر واتساب"
   },
   "fr": {
     "tagline": "Équipements · Capteurs · Intégration de systèmes",
@@ -333,7 +358,12 @@
     "measurement_toggle": "Modifier la mesure anonyme",
     "measurement_disabled": "La mesure anonyme est désactivée dans ce navigateur.",
     "measurement_enabled": "Les signaux de confidentialité du navigateur sont respectés. Rechargez après modification.",
-    "full_catalogue": "Catalogue complet en anglais"
+    "full_catalogue": "Catalogue complet en anglais",
+    "quick_title": "Demande sur ce produit",
+    "quick_intro": "Indiquez la quantité et vos besoins directement depuis cette page. Les champs * sont obligatoires.",
+    "quick_product": "Produit :",
+    "quick_message": "Quantité et besoins",
+    "whatsapp": "Discuter sur WhatsApp"
   },
   "de": {
     "tagline": "Ausrüstung · Sensoren · Systemintegration",
@@ -389,6 +419,11 @@
     "measurement_toggle": "Anonyme Messung umschalten",
     "measurement_disabled": "Die anonyme Messung ist in diesem Browser deaktiviert.",
     "measurement_enabled": "Datenschutzsignale des Browsers werden beachtet. Nach einer Änderung bitte neu laden.",
-    "full_catalogue": "Vollständiger englischer Produktkatalog"
+    "full_catalogue": "Vollständiger englischer Produktkatalog",
+    "quick_title": "Anfrage zu diesem Produkt",
+    "quick_intro": "Senden Sie Menge und Anforderungen direkt von dieser Seite. Felder mit * sind Pflichtfelder.",
+    "quick_product": "Produkt:",
+    "quick_message": "Menge und Anforderungen",
+    "whatsapp": "Per WhatsApp schreiben"
   }
 }
