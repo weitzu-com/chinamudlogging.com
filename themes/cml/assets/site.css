@@ -9,3 +9,12 @@
 
 /* Keep form input text readable without mobile browser focus zoom. */
 @media(max-width:700px){.cml-filter input,.cml-filter select,.cml-inquiry-layout input,.cml-inquiry-layout textarea{font-size:16px}.cml-mobile{flex-shrink:0}.cml-mobile summary{white-space:nowrap}}
+
+/* Inline product inquiry: reuses the .cml-inquiry-layout form styles in one column. */
+.cml-product-top .cml-quick-inquiry{display:block;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.cml-quick-inquiry h2{font-size:1.4rem;margin:0 0 .75rem}
+.cml-quick-inquiry .cml-note,.cml-quick-product{margin:0}
+.cml-quick-product{font-weight:600;overflow-wrap:anywhere}
+.cml-quick-inquiry [role=status]{margin:0;min-height:1.5em}
+.cml-whatsapp{margin-block-start:.75rem;margin-inline-start:.75rem}
+@media(max-width:700px){.cml-whatsapp{margin-inline-start:0}}

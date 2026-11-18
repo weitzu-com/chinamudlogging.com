@@ -15,6 +15,7 @@ require_once __DIR__ . '/includes/public-copy.php';
 require_once __DIR__ . '/includes/import.php';
 require_once __DIR__ . '/includes/mail.php';
 require_once __DIR__ . '/includes/funnel.php';
+require_once __DIR__ . '/includes/quick-inquiry.php';
 
 register_activation_hook(__FILE__, function () {
     cml_register_catalogue();
@@ -34,7 +35,7 @@ add_action('init', function () {
     }
 });
 add_action('wp_enqueue_scripts', function () {
-    if (is_page() && has_block('cml/inquiry', get_post())) {
+    if ((is_page() && has_block('cml/inquiry', get_post())) || is_singular('cml_product')) {
         wp_enqueue_script('cml-inquiry', plugins_url('inquiry.js', __FILE__), ['cml-funnel'], filemtime(CML_CORE_DIR . '/inquiry.js'), true);
     }
 });

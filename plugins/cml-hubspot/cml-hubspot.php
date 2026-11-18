@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ChinaMudLogging HubSpot Inquiry
- * Description: Loads the published English HubSpot inquiry form on request, retaining the local form as a fallback.
- * Version: 1.0.2
+ * Description: Offers the published English HubSpot inquiry form on request as a secondary option after the local website form.
+ * Version: 1.1.0
  * Requires PHP: 8.2
  */
 defined('ABSPATH') || exit;
@@ -14,9 +14,11 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('cml-hubspot', plugins_url('hubspot.js', __FILE__), [], filemtime(__DIR__ . '/hubspot.js'), true);
 });
 
+// The local website form is shown first and open, so buyers can type immediately.
+// HubSpot stays available as a collapsed secondary option that loads only on request.
 add_filter('render_block_cml/inquiry', function (string $content): string {
     if (!function_exists('cml_language') || !str_contains($content, '</aside><form data-cml-inquiry')) return $content;
-    $content = str_replace('</aside><form data-cml-inquiry', '</aside><div class="cml-inquiry-options">' . cml_hubspot_form()
-        . '<details class="cml-local-inquiry"><summary>' . esc_html(cml_hubspot_copy()['fallback']) . '</summary><form data-cml-inquiry', $content);
-    return str_replace('</form></div>', '</form></details></div></div>', $content);
+    $content = str_replace('</aside><form data-cml-inquiry', '</aside><div class="cml-inquiry-options"><form data-cml-inquiry', $content);
+    return str_replace('</form></div>', '</form><details class="cml-hubspot-alt"><summary>' . esc_html(cml_hubspot_copy()['alternative']) . '</summary>'
+        . cml_hubspot_form() . '</details></div></div>', $content);
 });
