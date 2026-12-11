@@ -1,5 +1,14 @@
 {
   "observed_at": "2026-11-05T08:35:26+00:00",
+  "superseded": [
+    {
+      "id": 622,
+      "field": "title",
+      "carried_by": "content-repairs/product-622-title-followup-20261105.json",
+      "reason": "622's title is not changed by this plan: before.title and after.title are identical. The title change is owned by content-repairs/product-622-title-followup-20261105.json. The row was removed from changes because scripts/apply-product-copy.php validates every row before writing any row (cml_apply_product_copy preflight loop), so a field this plan never sets would abort the whole plan with 'Concurrent copy edit: 622' once the followup executes.",
+      "no_repair_lost": "The followup plan's after.excerpt and after.seo_description are byte-identical to this plan's after values for 622, so removing the row here drops no repair; the followup carries both fields."
+    }
+  ],
   "audited": [
     {
       "id": 90,
@@ -7800,76 +7809,6 @@
           "Model / SKU": "H2S-02.",
           "Category note": "无线传感器配件.",
           "Source URL": "https://emall.epec.com/productd/141652/15487432."
-        },
-        "basis": "Source item name establishes component role only. Catalogue designation/values remain unchanged; no performance or compatibility is inferred."
-      }
-    },
-    {
-      "id": 622,
-      "url": "https://www.chinamudlogging.com/product/wireless-torque-sensor-3-3v-0-1000a/",
-      "before": {
-        "title": "Wireless Torque Sensor 3.3V 0-1000A for Mud Logging",
-        "excerpt": "3.3V 0-1000A wireless torque sensor accessory for geological mud-logging instruments; source catalogue note: Wireless Sensor Accessories .",
-        "seo_description": "",
-        "seo_title": ""
-      },
-      "after": {
-        "title": "Wireless Torque Sensor 3.3V 0-1000A for Mud Logging",
-        "excerpt": "Wireless torque sensing component for a mud logging channel. Confirm the sensing arrangement, node and receiver configuration for the intended system.",
-        "seo_description": "Wireless torque sensing component for a mud logging channel. Confirm the sensing arrangement, node and receiver configuration for the intended system.",
-        "seo_title": ""
-      },
-      "protected": {
-        "status": "publish",
-        "slug": "wireless-torque-sensor-3-3v-0-1000a",
-        "content_sha256": "28526e1d238ede46298fbe040bb740c1d35d927a7e59bbce46ac47757f337bfd",
-        "language": "en",
-        "translations": {
-          "en": 622
-        },
-        "families": [
-          "wireless-sensors"
-        ],
-        "thumbnail": 621,
-        "sku": "3.3V 0-1000A",
-        "specifications": [
-          {
-            "label": "Name",
-            "raw": "无线扭矩传感器 / Wireless Torque Sensor.",
-            "value": "",
-            "unit": ""
-          },
-          {
-            "label": "Model / SKU",
-            "raw": "3.3V 0-1000A.",
-            "value": "",
-            "unit": ""
-          },
-          {
-            "label": "Category note",
-            "raw": "无线传感器配件.",
-            "value": "",
-            "unit": ""
-          },
-          {
-            "label": "Source URL",
-            "raw": "https://emall.epec.com/productd/141652/15487643.",
-            "value": "",
-            "unit": ""
-          }
-        ],
-        "source_id": "",
-        "source_url": "",
-        "description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "reason": "Imported source-catalogue-note template; replace with source-named role and item-specific selection checks.",
-      "evidence": {
-        "source_url": "https://emall.epec.com/productd/141652/15487643",
-        "retained_fields": {
-          "Name": "无线扭矩传感器 / Wireless Torque Sensor.",
-          "Model / SKU": "3.3V 0-1000A.",
-          "Category note": "无线传感器配件.",
-          "Source URL": "https://emall.epec.com/productd/141652/15487643."
         },
         "basis": "Source item name establishes component role only. Catalogue designation/values remain unchanged; no performance or compatibility is inferred."
       }
