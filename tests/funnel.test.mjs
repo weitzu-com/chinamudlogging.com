@@ -4,6 +4,19 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import worker from '../workers/funnel/index.mjs';
+test('records each shale meter document only on its published product landing', async () => {
+  const {call, db} = fixture();
+  const path = '/product/shale-density-meter-for-mud-logging-unit/';
+  for (const source of ['sk2_datasheet', 'sk2_sop']) {
+    const ticket = await (await call('/session', {path, source})).json();
+    assert.equal(db.prepare('SELECT source FROM sessions WHERE id=?').get(ticket.id).source, source);
+  }
+  const unrelated = await (await call('/session', {path:'/', source:'sk2_sop'})).json();
+  assert.equal(db.prepare('SELECT source FROM sessions WHERE id=?').get(unrelated.id).source, 'other');
+  for (const url of ['/technology/', '/product/sw-v-gas-logging-unit/', '/zh/product/sw-v-mud-logging-unit-zh/']) {
+    assert.equal((await call('/session', {path:url, source:'google'})).status, 201);
+  }
+});
 import published from '../workers/funnel/published-paths.json' with { type: 'json' };
 test('published landings preserve first-touch attribution and reject unknown paths',async()=>{
  const {call,db}=fixture();
