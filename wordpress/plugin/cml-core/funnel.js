@@ -22,6 +22,12 @@ async function post(route, data) {
     return r.json();
 }
 function source() {
+    if (path === '/product/shale-density-meter-for-mud-logging-unit/') {
+        if (location.hash === '#sk2-datasheet')
+            return 'sk2_datasheet';
+        if (location.hash === '#sk2-sop')
+            return 'sk2_sop';
+    }
     if (!document.referrer)
         return 'direct';
     try {

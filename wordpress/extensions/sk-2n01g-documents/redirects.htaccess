@@ -1,0 +1,9 @@
+# BEGIN CML SK-2N01G document links 20261213
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT}/wp-content/uploads/cml/c480d2ab9fe4b946/sk-2n01g-shale-density-meter-technical-datasheet.pdf -f
+RewriteRule ^(?:downloads|wp\-content/uploads/cml/71ff09133eb6fc1e|wp\-content/uploads/2026/11)/sk\-2n01g\-shale\-density\-meter\-technical\-datasheet\.pdf$ /wp-content/uploads/cml/c480d2ab9fe4b946/sk-2n01g-shale-density-meter-technical-datasheet.pdf [R=301,L,NE]
+RewriteCond %{DOCUMENT_ROOT}/wp-content/uploads/cml/5ae0ed4f9dbb6738/sk-2n01g-shale-density-meter-operating-sop.pdf -f
+RewriteRule ^(?:downloads|wp\-content/uploads/cml/cb0dd0ce5b5ab6d8)/sk\-2n01g\-shale\-density\-meter\-operating\-sop\.pdf$ /wp-content/uploads/cml/5ae0ed4f9dbb6738/sk-2n01g-shale-density-meter-operating-sop.pdf [R=301,L,NE]
+</IfModule>
+# END CML SK-2N01G document links 20261213

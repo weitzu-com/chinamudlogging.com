@@ -43,7 +43,9 @@ async function session(env,b) {
 }
 async function createSession(env,b,isTest) {
  must(validPath(b.path),'Unknown page');const now=new Date();const s={id:crypto.randomUUID(),expiresAt:new Date(now.getTime()+30*60*1000).toISOString()};
- const source=['direct','google','search','social','other'].includes(b.source)?b.source:'other';
+ const documentReferral = b.path === '/product/shale-density-meter-for-mud-logging-unit/' &&
+   (b.source === 'sk2_datasheet' || b.source === 'sk2_sop');
+ const source = documentReferral || ['direct','google','search','social','other'].includes(b.source) ? b.source : 'other';
  await env.DB.prepare('INSERT INTO sessions VALUES (?,?,?,?,?,?)').bind(s.id,now.toISOString(),s.expiresAt,b.path,source,isTest?1:0).run();
  return {...s,token:await sign(`${s.id}:${s.expiresAt}`,env.ADMIN_KEY),isTest};
 }

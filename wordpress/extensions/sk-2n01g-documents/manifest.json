@@ -1,0 +1,18 @@
+[
+  {
+    "filename": "sk-2n01g-shale-density-meter-technical-datasheet.pdf",
+    "original": "71ff09133eb6fc1eba5d55e77ef1c02749e5121872ad9982ad78b3a3927bed6b",
+    "edition": "c480d2ab9fe4b9461843b09475db2e64c9500f589031c78180ec44ff376ce3b8",
+    "anchor": "sk2-datasheet",
+    "version": "Document revision: 1.0 | Date: 2026-10-14",
+    "pages": 2
+  },
+  {
+    "filename": "sk-2n01g-shale-density-meter-operating-sop.pdf",
+    "original": "cb0dd0ce5b5ab6d8e36e9124dd7601d72bd114a620506c3b71367643c82d4108",
+    "edition": "5ae0ed4f9dbb6738b706fa019ecbacb35c576b54b5924a55a367ea735f718e03",
+    "anchor": "sk2-sop",
+    "version": "SOP revision: 1.0 | Effective date: 2026-10-14 | Review before field issue",
+    "pages": 4
+  }
+]
