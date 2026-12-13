@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import worker from '../workers/funnel/index.mjs';
 test('records each shale meter document only on its published product landing', async () => {
   const {call, db} = fixture();
@@ -87,4 +88,31 @@ test('test cohorts, authentication, privacy allowlists, expiry and referential i
  assert.equal((await call('/intent',{...ticket,requestId:crypto.randomUUID(),kind:'email_prepare',path:'/'})).status,401);
  assert.throws(()=>db.prepare('INSERT INTO receipts VALUES (?,?,?,?,?,?)').run(crypto.randomUUID(),'a','b','c','d','zoho_delivery_log'));
  db.prepare('UPDATE sessions SET created_at=?').run('2000-01-01T00:00:00.000Z');await worker.scheduled({cron:'15 2 * * *'},env);assert.equal(db.prepare('SELECT count(*) n FROM events').get().n,0);
+});
+
+const client = readFileSync(new URL('../wordpress/plugin/cml-core/funnel.js', import.meta.url), 'utf8');
+const product = 'https://www.chinamudlogging.com/product/shale-density-meter-for-mud-logging-unit/';
+
+test('the WordPress client sends only the document source for a new matching product visit', () => {
+  for (const [url, source] of [
+    [product + '#sk2-datasheet', 'sk2_datasheet'],
+    [product + '#sk2-sop', 'sk2_sop'],
+    [product + '#other', 'direct'],
+    ['https://www.chinamudlogging.com/#sk2-sop', 'direct'],
+  ]) {
+    const location = new URL(url);
+    const requests = [];
+    runInNewContext(client, {
+      window: {location}, location, navigator: {}, URLSearchParams, AbortSignal,
+      document: {referrer: '', querySelector: () => null, addEventListener() {}},
+      localStorage: {getItem: () => null}, sessionStorage: {getItem: () => null},
+      fetch: async (endpoint, options) => {
+        requests.push([endpoint, JSON.parse(options.body)]);
+        return {ok: false};
+      },
+    });
+    assert.deepEqual(requests, [['https://chinamudlogging-funnel.kenny-bd6.workers.dev/api/funnel/session', {
+      path: location.pathname, source,
+    }]]);
+  }
 });
